@@ -1,0 +1,110 @@
+
+\documentclass[
+    aps,
+    prl,
+    reprint,
+    amsmath,
+    amssymb,
+    superscriptaddress,
+    longbibliography,
+    floatfix
+]{revtex4-2}
+
+\RequirePackage{silence}
+\WarningFilter{nameref}{The definition of \label has changed}
+\WarningFilter{latex}{Command \showhyphens has changed}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{braket}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{dcolumn}
+\usepackage{microtype}
+\usepackage[normalem]{ulem}
+\usepackage[colorlinks=true,
+            linkcolor=blue!70!black,
+            citecolor=blue!70!black,
+            urlcolor=blue!70!black,
+            breaklinks=true]{hyperref}
+\makeatletter
+\def\@bibdataout@aps{%
+ \immediate\write\@bibdataout{%
+  @CONTROL{%
+   apsrev42Control%
+   \longbibliography@sw{%
+    ,author="48",editor="1",pages="0",title="0",year="1"%
+   }{%
+    ,author="48",editor="1",pages="0",title="",year="1"%
+   }%
+  }%
+ }%
+ \if@filesw
+  \immediate\write\@auxout{\string\citation{apsrev42Control}}%
+ \fi
+}%
+\makeatother
+\makeatletter
+\renewcommand{\fnum@figure}{\textbf{\figurename~\thefigure}}
+\renewcommand{\fnum@table}{\textbf{\tablename~\thetable}}
+\makeatother
+
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\hc}{\text{h.c.}}
+\newcommand{\vect}[1]{\bm{#1}}
+
+\setcounter{secnumdepth}{3}
+\hbadness=2500
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{dbltopnumber}{3}
+
+\begin{document}
+\raggedbottom
+
+\title{Magnetic activation of the injection current in the linear photogalvanic effect of monolayer transition-metal dichalcogenides}
+
+\author{Abir Mehta}
+ \affiliation{Fremont High School, Sunnyvale, California 94087, USA}
+
+\author{Jyesta Adhidewata}
+ \affiliation{Department of Physics, University of California, Berkeley, California 94720, USA}
+
+\date{\today}
+
+\begin{abstract}
+In monolayer transition-metal dichalcogenides ($\mathrm{MX_2}$), time reversal forbids an injection current under linearly polarized light, leaving the shift current as the only clean-limit linear photogalvanic response. An out-of-plane magnetic field $B$ switches on a magnetic injection current in a single mirror-odd tensor component by breaking time reversal while keeping the threefold rotation. We compute this current from the exact injection rate of a lattice Hamiltonian with Peierls phases and on-site Zeeman coupling. The rate is written with the position and velocity operators and with projectors onto the Landau levels that descend from each band, and we evaluate it at finite field on ribbons and magnetic cells of tight-binding and Wannier models. For Wannier models of $\mathrm{MoS_2}$, $\mathrm{MoSe_2}$, $\mathrm{WS_2}$, and $\mathrm{WSe_2}$ built from our own first-principles calculations, the current is odd in $B$ and positive just above the absorption threshold, where its generation rate has a field coefficient of $8.9$ to $13.9\times10^{-4}\,\mathrm{A\,m\,V^{-2}s^{-1}T^{-1}}$. A two-band $\mathbf{k}\cdot\mathbf{p}$ model reduces this threshold value to a closed form proportional to the product of the off-diagonal trigonal warping $\kappa$ and the valley $g$-factor $g_A$ of the A transition, both of which are negative in every material. Field reversal and the $\cos2\theta$ polarization dependence separate the current from field-even and photo-Nernst backgrounds.
+\end{abstract}
+
+\maketitle
+\setcounter{secnumdepth}{3}
+
+\input{sections/introduction}
+\input{sections/theory}
+\input{sections/results}
+\input{sections/discussion}
+
+\begin{acknowledgments}
+
+\end{acknowledgments}
+
+\section*{Data availability}
+The data that support the findings of this article are available upon reasonable request from the authors.
+
+\appendix
+\setcounter{secnumdepth}{3}
+{\allowdisplaybreaks\input{sections/appendix}}
+
+\raggedright
+\bibliography{references}
+
+\end{document}

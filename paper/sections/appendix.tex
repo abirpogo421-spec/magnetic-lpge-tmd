@@ -1,0 +1,133 @@
+
+\section{Wannier models}
+\label{app:models}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ribbon}
+    \caption{\textbf{Ribbons.} (a)~Rows of a ribbon between its two open edges, with one unit cell of each row shaded. (b)~A ribbon, not to scale, with its middle row, the largest orbit (blue), and the strips of width $8\,\ell_B$ along its edges (dark grey). (c)~Bands around $K$ at $B=0$ (grey), Landau levels (black, schematic), and the energies of the levels we compute (shaded).}
+    \label{fig:ribbon}
+\end{figure*}
+
+We compute the first-principles bands with Quantum ESPRESSO~\cite{giannozzi2009quantum, giannozzi2017advanced}, using the PBE functional~\cite{perdew1996generalized}, fully relativistic norm-conserving pseudopotentials from PseudoDojo~\cite{vansetten2018pseudodojo, hamann2013optimized}, and a $90$~Ry cutoff. The in-plane lattice constants are $a=3.190$, $3.326$, $3.191$, and $3.325$~\AA~\cite{liu2013threeband}, the cell height is $20$~\AA, and with the cell fixed only the chalcogen height is relaxed. From a $15\times15$ mesh, Wannier90~\cite{pizzi2020wannier90} projects onto $22$ spinor Wannier functions, the five metal $d$ and the six chalcogen $p$ orbitals, with the frozen disentanglement window reaching up to just below the lowest band the model leaves out. The spinor Wannier functions carry the full spin--orbit coupling and are kept as projected functions, with no maximal localization, so that each keeps the atomic character on which the on-site $\hat L_z$ of the Zeeman term is defined. To restore the $C_3$ symmetry that projected functions break slightly, we average the hoppings over the three rotations, $t(C_3\mathbf{R})=D\,t(\mathbf{R})\,D^\dagger$ with $D=e^{-i2\pi(\hat L_z+\hat S_z)/3}$ and $\hat L_z$ taken within the $d$ and $p$ shells of each atom as in the Zeeman term. Owing to the horizontal mirror $\sigma_h$, which commutes with the Hamiltonian, the Zeeman term, and the in-plane optical field, each model splits into two blocks that we treat separately, one spin up and one spin down near the band edges.
+
+The position operator of each model also includes the off-diagonal Wannier position matrix $\mathbf{r}(\mathbf{R})$, that is, the matrix elements $\bra{i\mathbf{0}}\hat{\mathbf{r}}\ket{j\mathbf{R}}$ between different Wannier functions~\cite{ibanezazpiroz2018abinitio}. It contributes to the velocity and adds a field term to Eq.~\eqref{eq:hb} (Appendix~\ref{app:exact}). Without it the threshold value at $E_g+0.01$~eV ($5$~T, $\nu=5$~meV) is $10.3$, $12.0$, $6.5$, and $7.8\times10^{-4}\,\mathrm{A\,m\,V^{-2}s^{-1}T^{-1}}$. Including it raises these values by $15$ and $17\%$ in the Mo compounds and by $37$ and $40\%$ in the W compounds, where the position matrix matters most.
+
+Along an off-mesh band path the models reproduce all 22 first-principles bands to within $0.2$ and $1.1$~meV in $\mathrm{MoS_2}$ and $\mathrm{MoSe_2}$. In $\mathrm{WS_2}$ and $\mathrm{WSe_2}$ the error exceeds $5$~meV only for states involved in transitions above $4.6$ and $3.4$~eV. The itinerant moments and $g_A$ contain sums over intermediate bands. In our models these sums run over the 22 model bands only. For the bands left out we rely on the on-site term, whose atomic $\hat L_z$ includes the orbital moment that these remote bands would otherwise add. To test this for $g_A$, we compare with a sum over first-principles states at $K$ that uses no Wannier functions, with $1000$ bands in the sulfides and $600$ in the selenides. The model values of Table~\ref{tab:kp} differ from this sum by $1.5$ to $6.6\%$. For $\mathrm{MoS_2}$ the sum gives $-4.47$ and the model $-4.40$. In $\mathrm{MoSe_2}$ the top two valence bands have an avoided crossing near $M$ with a gap of $5.7$~meV, where the field mixes them from about $3$~T. Equation~\eqref{eq:exact} diagonalizes the Hamiltonian in the field and thus includes this mixing at every field.
+
+\section{Ribbons and magnetic cells}
+\label{app:exact}
+
+Ribbons let us evaluate Eq.~\eqref{eq:exact} at any field, without a magnetic cell whose size grows as $1/B$. We use ribbons open along $y$, at fixed $k_x$ in each valley in the Landau gauge of Sec.~\ref{sec:rate}. A ribbon consists of $N_y$ rows of the lattice between two open edges [Fig.~\ref{fig:ribbon}(a)], repeating with period $a$ along $x$. At fixed $k_x$ the problem reduces to one unit cell per row, with $11$ orbitals in each spin block. A hop by $\Delta x$ along the ribbon has the Bloch phase $k_x\Delta x$ in addition to its Peierls phase. The off-diagonal Wannier position matrix and the field term added to the Hamiltonian acquire the same Peierls phases as the hoppings.
+
+At fixed $k_x$ the velocity operator of Eq.~\eqref{eq:exact} is
+\begin{align}
+    \hat{v}^x = \frac{1}{\hbar}\big(\partial_{k_x}H_B - i[\hat{r}^x,H_B]\big),
+    \label{eq:app_velocity}
+\end{align}
+where $H_B$ includes this field term, $\partial_{k_x}$ multiplies each hop by $i\Delta x$, and $\hat{r}^x$ is the Hermitian part of the $x$ component of the position matrix of Appendix~\ref{app:models} with its Peierls phases.
+
+For a hop along $x$ the Bloch and Peierls phases add up to $(k_x-eBy/\hbar)\Delta x$. The field shifts the momentum along $x$ by an amount that changes across the ribbon, and the Landau orbits of a valley are centered on the row where $k_x-eBy/\hbar$ equals the $x$ component of $K$ or $K'$ [Fig.~\ref{fig:ribbon}(b)]. Other values of $k_x$ give the same bulk levels with the orbits moved along $y$. We use the one value in each valley that centers the orbits on the middle row, and count every level with the Landau degeneracy $eB/h$ per unit area.
+
+The width of a ribbon depends on the size of the Landau orbits. The rate at a photon energy $\hbar\omega$ is dominated by transitions with energies close to $\hbar\omega$. For the band edge we therefore include only the transitions up to $0.30$~eV above $E_g$, well above the photon energies of Fig.~\ref{fig:edge}. Since all of them lie near $K$ or $K'$, we take a momentum radius $k_{\max}$ around the two valleys beyond which every transition in the zone has a higher energy than these. A carrier that circles the valley at a momentum radius $k$ moves in real space on an orbit whose radius $k\ell_B^2$, with $\ell_B=\sqrt{\hbar/eB}$ the magnetic length, grows as the field is lowered. The largest orbit has the diameter $2k_{\max}\ell_B^2$ [Fig.~\ref{fig:ribbon}(b)], and the ribbon is made wider than that (Appendix~\ref{app:numerics}).
+
+The transitions we include involve the conduction levels up to the energy that the conduction band first reaches at $k_{\max}$ and the valence levels down to the energy that the valence band first reaches there [Fig.~\ref{fig:ribbon}(c)]. At the same energies a ribbon also has edge states, which run along its two open edges and do not exist in an infinite monolayer. Their number grows only with the length of the edges, while the number of Landau levels in the interior grows with the area. In a wide monolayer the edge states thus add nothing to the rate per area. We leave out every level that extends to within $8\,\ell_B$ of an edge [Fig.~\ref{fig:ribbon}(b)]. Besides the edge states, these levels include the Landau orbits around other band extrema. Because the $x$ momentum of such an extremum differs from that of the valley, the same $k_x$ centers its orbits on a different row, far from the middle of the ribbon and close to an edge. Dropping them is safe. They have no matrix elements with the orbits on the middle row, which are far from them in position or in momentum. The orbits of the other valley are computed on a second ribbon, with the $k_x$ of that valley, while the orbits around $\Gamma$ and around the conduction minima between $\Gamma$ and $K$ have no transitions in the energy range we include. The conduction and valence levels that remain are the parts of the two sheets near the band edges, onto which $\Pi_c$ and $\Pi_v$ project. We sum the rate over both spin blocks and both valleys and keep its part odd in $B$, the $\mathcal{T}$-odd magnetic injection current of Sec.~\ref{sec:symmetry}.
+
+The ribbon calculations span $5$ to $60$~T, from the weak-field regime into the one where the Landau levels are resolved (Sec.~\ref{sec:field}). Up to $20$~T we sample every $0.5$~T in $\mathrm{WS_2}$ and $\mathrm{WSe_2}$ and fifteen fields in $\mathrm{MoS_2}$ and $\mathrm{MoSe_2}$, and above $20$~T every $1$~T in all four materials. At $1$ and $2.5$~T a ribbon that holds every transition would be too wide. There we keep the transitions near the gap and multiply $\chi$ by the ratio of the full to the restricted result at $5$~T. Below $1$~T we use the linear limit $\eta=\chi B$. The solid lines of Fig.~\ref{fig:field}(a)--(c) are a monotone cubic interpolation of $\chi$ through the computed fields.
+
+Over the whole zone [Fig.~\ref{fig:spectrum}(a)--(d)] we use periodic magnetic cells with flux $1/q$ per unit cell, since ribbons capture only the transitions near $K$ and $K'$. A cell of $q$ rows holds $11q$ states per spin block. With $q$ growing as $1/B$, we can diagonalize the cells only for $B\geq30$~T on our machines. Equation~\eqref{eq:exact} needs the sheet projectors $\Pi_c$ and $\Pi_v$. To build them we divide the levels of a cell into sheets, assigning each level to the zero-field band it descends from. For this, the projector onto each zero-field band is written in the orbital basis, with the Peierls phases attached to its elements as to the hoppings, and a level goes to the band whose projector has the largest expectation value in it. The projector $\Pi_c$ contains all conduction levels assigned to the band of $c$, and $\Pi_v$ all valence levels assigned to the band of $v$. This rule becomes ambiguous where two zero-field bands are nearly degenerate, in the sense that a level there has nearly equal expectation values for both projectors. Such levels occur above about $2.4$~eV, where the way the diagonalization mixes them decides their assignment and with it the heights of individual peaks in Fig.~\ref{fig:spectrum}(a)--(d). For Fig.~\ref{fig:spectrum}(e)--(h), where ribbons suffice, we keep the transitions below $E_g+0.6$~eV in the Mo compounds and $E_g+0.8$~eV in the W compounds, below the lowest transition elsewhere in the zone. Each panel ends before the ribbons depart from the cells at $30$ and $50$~T.
+
+\section{Two-band model}
+\label{app:kp}
+
+\subsection{Ring average}
+\label{app:ring}
+
+This appendix derives the closed forms of Sec.~\ref{sec:kp}, the kernel of Eq.~\eqref{eq:kernel} and the threshold value of Eq.~\eqref{eq:chi_thr}, from the injection rate at $B=0$. Near threshold only a thin ring of states around each valley satisfies the resonance, reducing the momentum integral to an average over that ring. With the injection kernel $\mathcal{K}=\Delta^x_{cv}\,g_{xx}$, the rate is
+\begin{align}
+    \eta^{x;xx}(\omega) = -\frac{2\pi e^3 a}{\hbar^2}\int\frac{d^2\mathbf{k}}{(2\pi)^2}\,\mathcal{K}(\mathbf{k})\,\delta_\nu\!\big(\varepsilon_{cv}(\mathbf{k})-\hbar\omega\big).
+    \label{eq:app_master}
+\end{align}
+In polar coordinates the resonance pins $k$ to the radius $k_*(\omega)$ of the ring, $\varepsilon_{cv}(k_*)=\hbar\omega$, so that, apart from the Jacobian $k_*/\lvert\partial_k\varepsilon_{cv}\rvert$, only the angular average depends on frequency,
+\begin{align}
+    \eta^{x;xx}(\omega) \;\propto\; \frac{k_*}{\lvert\partial_k\varepsilon_{cv}\rvert}\,\big\langle \mathcal{K}\big\rangle_\phi, \qquad \big\langle F\big\rangle_\phi \equiv \frac{1}{2\pi}\!\int_0^{2\pi}\!F(\phi)\,d\phi .
+    \label{eq:app_ring}
+\end{align}
+Because the ring radius close to the edge is small compared with $m/v$, the kernel can be expanded in powers of $k$. Each order of this expansion is a trigonometric polynomial in $\phi$, whose ring average is its constant term.
+
+\subsection{Warped Dirac geometry and the injection kernel}
+\label{app:geom}
+
+To see which terms of Eq.~\eqref{eq:kp} survive the ring average, we write its Dirac vector without the identity term $\varepsilon_0$, which leaves both kernel factors unchanged. Near valley $\tau$ it is
+\begin{align}
+    \mathbf{d} = \big(\,v\tau k_x+\kappa(k_x^2-k_y^2),\; v k_y-2\kappa\tau k_xk_y,\; m_{\tau s}\,\big),
+    \label{eq:app_dvec}
+\end{align}
+with the mass of Eq.~\eqref{eq:mass}. Which products survive the ring average is then decided by their angular harmonics. In polar coordinates at $\tau=+1$ the Dirac term of $\mathbf{d}$ is a first harmonic and the warping a second. Together, through their cross term, they make the length of $\mathbf{d}$ threefold anisotropic,
+\begin{align}
+    d^2 = v^2k^2+m^2+2v\kappa k^3\cos3\phi+\kappa^2 k^4.
+\end{align}
+Expanding $\Delta^x_{cv}=2\partial_xd$ and $g_{xx}=\tfrac14\partial_x\hat{\mathbf{n}}\cdot\partial_x\hat{\mathbf{n}}$ for small $k$ yields
+\begin{align}
+    \Delta^x_{cv} &= \frac{2vk}{m}\big(v\cos\phi + 3\kappa k\cos2\phi\big) + \mathcal{O}(k^3), \nonumber\\
+    g_{xx} &= \frac{v}{4m^2}\big(v + 4\kappa k\cos\phi\big) + \mathcal{O}(k^2).
+    \label{eq:app_factors}
+\end{align}
+At $\kappa=0$ their product contains only odd harmonics and averages to zero. This is the cancellation of Sec.~\ref{sec:kp} for an isotropic cone. The warping term of each factor pairs with the Dirac term of the other, and the product becomes
+\begin{align}
+    \Delta^x_{cv}\,g_{xx} = \frac{\kappa v^3}{2m^3}\big(7\cos^2\phi-3\sin^2\phi\big)\,k^2 + \mathcal{O}(k^4)
+\end{align}
+plus a pure first harmonic that averages to zero. The average of the $k^2$ term is Eq.~\eqref{eq:kernel}. The result is linear in $\kappa$, as the bare cone averages to zero and each further factor of $\kappa$ costs a power of $k$. One order further,
+\begin{align}
+    \big\langle\Delta^x_{cv}\,g_{xx}\big\rangle_\phi = \frac{\kappa v\,k^2}{8\,m^{5}}\Big(8m^2v^2-21k^2v^4+16k^2m^2\kappa^2\Big).
+    \label{eq:app_injfull}
+\end{align}
+Reversing the valley at fixed mass amounts to $k_x\to-k_x$, which flips the three $x$ indices and makes the kernel scale as $\tau$. Summing the A transitions of the two valleys, with masses $m_\pm\equiv m_D\mp b-\tfrac{\lambda}{2}$, leaves
+\begin{align}
+    \big\langle\Delta^x_{cv}\,g_{xx}\big\rangle_{K+K'} = \kappa v^3 k^2\big(m_+^{-3}-m_-^{-3}\big) \simeq \frac{6\,\kappa v^3\,b}{(m_D-\tfrac{\lambda}{2})^{4}}\,k^2,
+\end{align}
+which is odd in $b$. The shift current behaves differently. Its kernel is built from the two-state quantum geometric connection $C^{mn}_{a;bc} = \mathrm{tr}[\hat{P}_n (\partial_b \hat{P}_m)(\partial_{a}\partial_{c} \hat{P}_n + \partial_{a} \hat{P}_m\,\partial_{c}\hat{P}_n)]$~\cite{mitscherling2025gauge, avdoshkin2025multistate}, and by the same reduction its ring average is $\langle\mathrm{Im}\,C^{cv}_{y;(yy)}\rangle_\phi = \kappa v(2m^2-3k^2v^2)/4m^4$. Since this kernel carries no factor of $\tau$, the two valleys add instead of cancelling, leaving a shift current that is even in $b$, as Table~\ref{tab:symmetry} requires.
+
+To check that the leading closed forms hold at the ring radii that matter near threshold, Table~\ref{tab:app_numcheck} compares them with the exact ring average for a single valley. In the injection channel the two differ only by the $\mathcal{O}(k^4)$ term of Eq.~\eqref{eq:app_injfull}, and the shift constant agrees to five significant figures.
+
+\begin{table}[t]
+\centering
+\caption{Leading closed forms compared with the exact ring average $\langle\mathcal{K}\rangle_\phi$ for a single valley ($v=1$, $m=0.83$, $\kappa=0.25$). The shift entry is the $k\to0$ constant.}
+\label{tab:app_numcheck}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$k$ & channel & exact $\langle\mathcal{K}\rangle_\phi$ & closed form \\
+\hline
+$0.03$ & injection & $3.922\times10^{-4}$ & $3.935\times10^{-4}$ \\
+$0.05$ & injection & $1.083\times10^{-3}$ & $1.093\times10^{-3}$ \\
+$0.08$ & injection & $2.733\times10^{-3}$ & $2.798\times10^{-3}$ \\
+$\to0$ & shift     & $1.8145\times10^{-1}$ & $1.8145\times10^{-1}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Threshold limit}
+\label{app:threshold}
+
+Equation~\eqref{eq:kernel} vanishes as the ring shrinks to zero. At the edge, $\chi$ must instead arise from the field moving the ring itself. Light of energy $\hbar\omega=2m+\delta$ is absorbed on the ring $k_*^{2} = m\delta/(v^{2} + 2wm)$. The field moves the two absorption edges, the gaps $2m_{\tau s}$, by $-2b$ at $K$ and $+2b$ at $K'$. For a fixed photon energy, valley $K$ absorbs at the offset $\delta+2b$ and valley $K'$ at $\delta-2b$. Inserting these offsets in Eq.~\eqref{eq:app_ring}, where $w$ enters through the ring radius $k_*$, and summing the A transitions of the two valleys recovers, as $\delta\to0$, the two-band value $-2\mu_B(e^3/\hbar^2)\,\kappa v/[m(v^2+2wm)]$ of Sec.~\ref{sec:kp}. Every other term, including the fixed-$k$ term of Eq.~\eqref{eq:kernel}, is proportional to $\delta$ and vanishes at the edge. Consequently, at threshold the change of ring radius is the only source of $\chi$.
+
+The net current is a small residue of two large valley currents of opposite sign, as Fig.~\ref{fig:kp_valleys} shows for the $\mathrm{MoS_2}$ inputs of Table~\ref{tab:kp}. Even at $20$~T, where the absorption edge of $K$ has moved down and that of $K'$ up, the net current at $E_g+0.01$~eV is only about $25\%$ of the current of valley $K$. This residue is linear in the field, with the net current divided by $B$ changing by less than $0.3\%$ between $5$ and $20$~T [Fig.~\ref{fig:kp_valleys}(c)].
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{fig_kp_valleys}
+    \caption{\textbf{Two valleys of the two-band model.} (a)~Injection current of the two valleys at $B=20$~T, with the sign of $K'$ reversed, their sum, and one valley at $B=0$, with the inputs of $\mathrm{MoS_2}$ in Table~\ref{tab:kp} and $\nu=5$~meV. (b)~Net current divided by $B$ for fields from $5$ to $20$~T, which fall on one curve at this scale. (c)~Change of this ratio from its value at $5$~T. The curves use the model's own valley $g$-factor $-4$, without the factor $g_A/(-4)$ of Fig.~\ref{fig:edge}.}
+    \label{fig:kp_valleys}
+\end{figure}
+
+For any model with $C_3$ at $K$ we take Eq.~\eqref{eq:exact} to first order in $B$ and then let $\hbar\omega\to E_g$ and $\nu\to0$. As in the two-band model, every term evaluated at fixed $k$ vanishes with the ring radius at the edge. The only contribution left is the one in which the field shifts the transition energy, moving the absorption edges of the two valleys in opposite directions and with them the radius of the absorbing ring in each. The edge value is
+\begin{align}
+    \chi_{\rm thr} = -\frac{2e^3}{\hbar^2}\;\mu\,M\,G, \qquad \frac{1}{\mu}=\partial_x^2\varepsilon_{cv}, \quad M=-\frac{g_A\mu_B}{2},
+    \label{eq:app_K0}
+\end{align}
+with $G=\partial_x g^{xx}_{cv}$ the slope of the interband metric $g^{xx}_{cv}=\lvert x_{cv}\rvert^2$ and $M$ the full gap Zeeman coefficient, on-site plus itinerant. All quantities are evaluated at $K$ for the A transition, and the result includes both valleys. The two-band model is the special case $1/\mu = 2(v^2+2wm)/m$, $G=v\kappa/m^2$ from Eq.~\eqref{eq:app_factors}, and $M=2\mu_B$, for which Eq.~\eqref{eq:app_K0} reproduces the threshold limit found above. Replacing $2\mu_B$ by the full $M$ turns it into Eq.~\eqref{eq:chi_thr}, which is exact at the edge when $\kappa$ and $w$ are obtained from $G$ and $\mu$ of the full model.
+
+\section{Numerical details}
+\label{app:numerics}
+
+We work in units $e = \hbar = 1$ with energies in eV and quote response coefficients in SI ($\mathrm{A\,m\,V^{-2}s^{-1}}$), with $\mu_B = 5.788\times10^{-5}$~eV/T. The half-width $\nu$ of the Lorentzian $\delta_\nu$ sets the energy resolution of every spectrum. We therefore choose $\nu$ separately for each geometry, by what its spectrum has to resolve. Over the whole zone we use magnetic cells with $q=1564$, $1439$, $1563$, and $1440$ at $30$~T and $q=939$, $863$, $938$, and $864$ at $50$~T for $\mathrm{MoS_2}$, $\mathrm{MoSe_2}$, $\mathrm{WS_2}$, and $\mathrm{WSe_2}$, with $\nu=50$~meV. The ribbons of Fig.~\ref{fig:spectrum}(e)--(h) use $\nu=10$~meV. For the band edge (Sec.~\ref{sec:edge}) we use ribbons around $K$ and $K'$ with $\nu = 5$~meV. The transitions up to $E_g+0.30$~eV (Appendix~\ref{app:exact}) are weighted by a factor that is one in the range of Fig.~\ref{fig:edge} and falls smoothly to zero at the upper end. The ribbon width is $1.15$ times the orbit diameter $2k_{\max}\ell_B^2$ (Appendix~\ref{app:exact}) plus $12\,\ell_B$ on each side. All signs refer to axes with $\hat{x}$ along a metal--metal bond (zigzag direction), oriented so that the valley at $K=(4\pi/3a)\hat{x}$ has valence $\hat{L}_z=+2$. The field $B>0$ points along $+\hat{z}$, and the current is that of electrons of charge $-e$.

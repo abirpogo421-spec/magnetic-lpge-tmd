@@ -1,0 +1,22 @@
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# figures are made by the notebooks; the README image is in docs/images/
+figures/
+
+# executed copies from CI or local test runs
+executed/
+
+.DS_Store
+
+# the live copy of the paper keeps its figures; LaTeX build files are not kept
+!paper/figures/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*Notes.bib

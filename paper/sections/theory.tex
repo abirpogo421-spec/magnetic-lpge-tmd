@@ -1,0 +1,139 @@
+\section{Symmetry and the injection rate in a field}
+\label{sec:theory}
+
+\subsection{Symmetry}
+\label{sec:symmetry}
+
+At $K$ the valence-band edge of a monolayer TMD is mostly the metal hybrid $d_{x^2-y^2} + i\tau d_{xy}$, with $\hat{L}_z = 2\tau$ for valley index $\tau=\pm1$ at $K$ and $K'$, while the conduction-band edge is mostly $d_{z^2}$, with $\hat{L}_z = 0$~\cite{xiao2012coupled}. An out-of-plane field couples to these orbital moments through the on-site Zeeman term $\mu_B B_z(\hat{L}_z + g_s \hat{S}_z)$~\cite{macneill2015breaking, aivazian2015magnetic}, with $g_s=2$. In the basis $\{d_{z^2}, d_{xy}, d_{x^2-y^2}\}$ of the three metal orbitals and for spin $s=\pm1$ along $z$,
+\begin{align}
+    \hat{L}_z = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 2i \\ 0 & -2i & 0\end{pmatrix}, \qquad \hat{S}_z = \frac{s}{2}.
+    \label{eq:lz}
+\end{align}
+Spin--orbit coupling splits the valence band at $K$ into two bands of opposite spin, and the spin-conserving transitions from the upper and the lower of them are the A and B transitions~\cite{xiao2012coupled}. The spin part of the Zeeman term shifts the two band edges of such a transition by nearly the same amount and drops out of the transition energy. The orbital part, on the other hand, moves mainly the valence edge, in opposite directions at $K$ and $K'$. In addition, a wave packet built from the Bloch states rotates about its center of mass and, like a current loop, has an itinerant orbital moment~\cite{xiao2010berry}. Together, the on-site and itinerant moments split the A transition by $E_A(K)-E_A(K') = g_A\mu_B B$ for $B$ along $+\hat{z}$. Because the gaps and eigenstates of the two valleys now differ, so does their quantum geometry.
+
+The field that splits the valleys also lowers the point group of $\mathrm{MX_2}$ from $D_{3h}$ to a magnetic group with unitary part $C_{3h}$ and the antiunitary element $\mathcal{T}\sigma_v$, since the vertical mirror $\sigma_v$ and $\mathcal{T}$ each reverse $B_z$ but their product leaves it unchanged. As $\mathcal{T}$ reverses $B_z$, a $\mathcal{T}$-odd coefficient is exactly odd in the field, i.e. $\eta(-B)=-\eta(B)$, and a $\mathcal{T}$-even one is even. The antiunitary element $\mathcal{T}\sigma_v$ sorts the two linear-polarization currents of Table~\ref{tab:symmetry} by mirror parity. The $\mathcal{T}$-even shift current stays in the mirror-even family, with the single component $\beta \equiv \sigma^{y;yy}$ it already has at $B=0$, and the $\mathcal{T}$-odd magnetic injection current appears in the mirror-odd family, whose single independent component is $\alpha \equiv \sigma^{x;xx}$. For light polarized at an angle $\theta$ from $\hat x$ this family gives $\mathbf{j}\propto\alpha E_0^2(\cos2\theta,-\sin2\theta)$. The threefold rotation fixes this angle dependence and leaves a single coefficient, $\alpha$, to compute.
+
+\begin{table}[t]
+\centering
+\caption{Independent components of the second-order response tensors under $D_{3h}$ ($B_z=0$) and under the field-lowered magnetic group, whose unitary part is $C_{3h}$ and which keeps $\mathcal{T}\sigma_v$. Indices run over $\{x,y\}$ with $\hat{y}$ along a $C_2'$ axis, so that $\sigma_v$ maps $x$ to $-x$, and $(bc)$ and $[bc]$ denote symmetrization and antisymmetrization of the last two indices. The two $C_3$-invariant families are $\beta \equiv \sigma^{y;yy} = -\sigma^{y;xx} = -\sigma^{x;xy} = -\sigma^{x;yx}$ (mirror-even) and $\alpha \equiv \sigma^{x;xx} = -\sigma^{x;yy} = -\sigma^{y;xy} = -\sigma^{y;yx}$ (mirror-odd)~\cite{sipe2000second,watanabe2021chiral,zhang2019switchable}.}
+\label{tab:symmetry}
+\begin{ruledtabular}
+\begin{tabular}{l c l l}
+Response & $\mathcal{T}$ & $B_z=0$ & $B_z\neq0$ \\
+\hline
+Shift $\sigma^{a;(bc)}_{\text{shift}}$ & even & $\beta$ & $\beta$ \\
+Magnetic injection $\eta^{a;(bc)}_{\text{mag}}$ & odd & $0$ & $\alpha$ \\
+Electric injection $\eta^{a;[bc]}_{\text{el}}$ & even & $0^{\,\ast}$ & $0^{\,\ast}$ \\
+Gyration $\sigma^{a;[bc]}_{\text{gyr}}$ & odd & $0^{\,\ast}$ & $0^{\,\ast}$ \\
+\end{tabular}
+\end{ruledtabular}
+\vspace{2pt}
+\raggedright
+\footnotesize $^{\ast}$At normal incidence $[bc]$ reduces to the single $C_3$-invariant scalar $[xy]$, and the response is an in-plane vector with index $a$. Only the zero vector equals its own $120^\circ$ rotation, which forces these currents to vanish for any $\mathcal{T}$ and appear only at oblique incidence or when $C_3$ is broken.
+\end{table}
+
+\subsection{Injection rate in a field}
+\label{sec:rate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{fig_lattice}
+    \caption{\textbf{Lattice and Peierls phase.} (a)~A monolayer from above, with the metal atoms (dark), the chalcogen atoms (yellow), the primitive vectors, and the unit cell (shaded). (b)~Trigonal prism of chalcogen atoms around a metal atom. (c)~A hop between neighboring orbitals $i$ and $j$ with its midpoint at $\bar{y}$, and the vector potential of the Landau gauge (arrow), proportional to $y$. (d)~Brillouin zone with $K$, $K'$, $\Gamma$, and M.}
+    \label{fig:lattice}
+\end{figure}
+
+In a perpendicular field an electron that hops between two atoms of the monolayer acquires a phase that depends on the location of the atoms. We therefore first lay out where the atoms sit. Seen from above, the metal and chalcogen atoms of $\mathrm{MX_2}$ form a honeycomb [Fig.~\ref{fig:lattice}(a)]. The metal atoms sit in rows along $x$, a distance $\sqrt{3}a/2$ apart, on a triangular lattice with primitive vectors $\mathbf{a}_1=a(1,0)$ and $\mathbf{a}_2=\tfrac{a}{2}(1,\sqrt{3})$, where $a$ is the lattice constant. Each unit cell contains one metal atom and two chalcogen atoms above and below the metal plane [Fig.~\ref{fig:lattice}(b)], both displaced in the plane by $(\mathbf{a}_1+\mathbf{a}_2)/3$ from the metal atom. The valleys $K$ and $K'$ are at alternating corners of the hexagonal Brillouin zone [Fig.~\ref{fig:lattice}(d)].
+
+To compute $\alpha$ we start from a tight-binding or Wannier Hamiltonian with hoppings $t_{ij}(\mathbf{R})$ from orbital $j$ in cell $\mathbf{R}$ to orbital $i$ in the home cell, and include the field in two ways,
+\begin{align}
+    H_B = \sum_{ij\mathbf{R}} t_{ij}(\mathbf{R})\,e^{i\phi_{ij}(\mathbf{R})}\,\ket{i}\!\bra{j\mathbf{R}} + \mu_B B_z\big(\hat{L}_z + g_s\hat{S}_z\big).
+    \label{eq:hb}
+\end{align}
+The first term is the Peierls substitution~\cite{peierls1933}. In a basis of localized orbitals, the minimal coupling $\mathbf{p}\to\mathbf{p}+e\mathbf{A}$ for electrons of charge $-e$ amounts to multiplying each hopping by the phase $\phi_{ij}(\mathbf{R}) = (e/\hbar)\int\mathbf{A}\cdot d\boldsymbol{\ell}$, where $\mathbf{A}$ is a vector potential with $\nabla\times\mathbf{A}=B\hat{z}$ and the integral follows the straight line from the center of orbital $i$ to that of orbital $j$ in cell $\mathbf{R}$. On ribbons we use the Landau gauge $\mathbf{A}=B\,y\,(-1,1/\sqrt{3},0)$, which keeps $k_x$ a good quantum number. For a bond $(\Delta x,\Delta y)$ whose midpoint lies at height $\bar{y}$, the phase becomes $\phi_{ij}(\mathbf{R})=-(eB/\hbar)\,\bar{y}\,(\Delta x-\Delta y/\sqrt{3})$ [Fig.~\ref{fig:lattice}(c)]. In this way the field is treated non-perturbatively, to all orders in $B$. These phases also produce the itinerant moment of the bands, while the second term of Eq.~\eqref{eq:hb} supplies the on-site orbital moment as a Zeeman coupling, with $\hat{L}_z$ defined within each atomic shell as in Eq.~\eqref{eq:lz}.
+
+At $B=0$, where the Bloch states are labeled by $\mathbf{k}$, the rate can be written with band projectors~\cite{mitscherling2025gauge, avdoshkin2025multistate}. Following Mitscherling, Avdoshkin, and Moore, $\hat{P}_n(\mathbf{k})=\ket{u_n}\!\bra{u_n}$ projects onto the cell-periodic Bloch state $\ket{u_n(\mathbf{k})}$ of band $n$ with energy $\varepsilon_n(\mathbf{k})$, and the two-state quantum geometric tensor is
+\begin{align}
+    Q^{mn}_{bc} \equiv \mathrm{tr}\!\left[ \hat{P}_n (\partial_{b} \hat{P}_m ) (\partial_{c} \hat{P}_n) \right],
+\end{align}
+where $\partial_{a}=\partial_{k_a}$. Because $Q^{mn}_{bc}$ is built only from projectors, a phase attached to $\ket{u_n}$ cancels against its conjugate on $\bra{u_n}$, and no smooth gauge need be constructed across the Brillouin zone. 
+
+For an optical field $\mathbf{E}(t)=\mathbf{E}(\omega)e^{-i\omega t}+\mathrm{c.c.}$, the DC current at second order has an injection part that grows linearly in time at the injection rate $\eta$, $dj^a/dt = \eta^{a;bc}E^b(\omega)E^c(-\omega)$~\cite{sipe2000second, ahn2020low, ahn2022riemannian}. For Bloch bands at $B=0$ its linear-polarization part, the magnetic injection current~\cite{ahn2020low, holder2020consequences}, is
+\begin{align}
+    \eta^{a;(bc)}_{0} &= -\frac{2\pi e^3 a}{\hbar^2} \int \frac{d^2 \mathbf{k}}{(2\pi)^2} \nonumber\\
+    &\quad\times\sum_{m \neq n} f_{nm}\, \Delta^{a}_{mn}\, g^{bc}_{mn}\, \delta_\nu(\varepsilon_{mn}-\hbar \omega),
+    \label{eq:eta0}
+\end{align}
+with $\Delta^a_{mn} = v^{a}_{mm} - v^{a}_{nn}$ the group-velocity difference, $\varepsilon_{mn}=\varepsilon_m-\varepsilon_n$, $f_{nm}=f_n-f_m$ for the band occupations $f_n$ ($1$ in the filled valence bands and $0$ in the empty conduction bands at zero temperature), $g^{bc}_{mn}=-\mathrm{Re}\,Q^{mn}_{bc}$ the interband quantum metric (minus the two-state metric $g^{mn}$ of Ref.~\cite{mitscherling2025gauge}), and $\delta_\nu$ a Lorentzian of half-width $\nu$, a phenomenological broadening of the interband resonance. Here $\mathbf{k}$ is in units of the inverse lattice constant $a^{-1}$. The linear growth stops once the photoexcited electrons and holes lose their momentum by scattering off phonons and impurities. In the relaxation-time approximation a single phenomenological intraband (transport) time $\tau_r$, separate from the interband width $\nu$, describes this loss and leads to the steady current $j^a=\tau_r\,\eta^{a;bc}E^b(\omega)E^c(-\omega)$~\cite{holder2020consequences, mitscherling2025gauge}, valid for $\hbar\omega\gg\nu$~\cite{holder2020consequences}.
+
+In a field, $H_B$ no longer commutes with the lattice translations, and $\mathbf{k}$ is not a good quantum number. The eigenstates of $H_B$ [Eq.~\eqref{eq:hb}] are Landau levels, and the levels that descend from one zero-field band form what we call a sheet. When the flux through each unit cell is $1/q$ of the flux quantum $h/e$, a magnetic cell of $q$ unit cells restores translation symmetry. On it, a sheet holds about $q$ levels at each magnetic wave vector, spread over the energy range of its band. Near a band edge these levels form a ladder spaced by the cyclotron energy of that band (Fig.~\ref{fig:sheets}). A single Landau level has no average velocity. It follows that the current arises from coherences between neighboring levels of the same sheet. For light polarized along $x$, the injection rate is proportional to
+\begin{align}
+    S^{x;xx} &= \sum_{c,v}\Big[\mathrm{Re}\,K_{cv}\,\delta_\nu(\hbar\omega-\varepsilon_{cv}) \nonumber\\ &\qquad + \mathrm{Im}\,K_{cv}\,\mathcal{D}_\nu(\hbar\omega-\varepsilon_{cv})\Big], \nonumber\\
+    K_{cv} &= \mathrm{Tr}\big[P_c\,\hat{v}^x\,\Pi_c\,\hat{x}\,P_v\,\hat{x}\big] \nonumber\\ &\quad - \mathrm{Tr}\big[P_c\,\hat{x}\,\Pi_v\,\hat{v}^x\,P_v\,\hat{x}\big],
+    \label{eq:exact}
+\end{align}
+where $P_n=\ket{n}\!\bra{n}$ projects onto an exact eigenstate $\ket{n}$ of $H_B$ with energy $\varepsilon_n$, and $\Pi_c$ and $\Pi_v$ project onto the sheets that contain the conduction state $c$ and the valence state $v$. Near the band edge the velocity links a Landau level almost entirely to its neighbors in the same sheet (Fig.~\ref{fig:sheets}), and $\Pi_c$ contributes mainly through the levels adjacent to $c$. On a ribbon we compute the levels of the two sheets near their band edges, and $\Pi_c$ and $\Pi_v$ project onto the bulk ones among them in place of the whole sheets (Appendices~\ref{app:exact} and \ref{app:numerics}). Here $\hat{x}$ is the position operator, $\hat{v}^x$ the velocity operator, whose form is given in Appendix~\ref{app:exact}, and $\mathcal{D}_\nu(\xi)=\xi/[\pi(\xi^2+\nu^2)]$ the dispersive partner of the Lorentzian $\delta_\nu$. Equation~\eqref{eq:exact} is exact at second order in the light within the rotating-wave approximation. At $B=0$ each sheet is a single band, $\Pi_n=P_n$, and $K_{cv}$ reduces to $\Delta^x_{cv}\lvert x_{cv}\rvert^2=\Delta^x_{cv}g^{xx}_{cv}$, the kernel of Eq.~\eqref{eq:eta0}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{fig_sheets_only}
+    \caption{\textbf{Band edges in a field.} Schematic, not to scale, of the conduction and valence bands (grey) of the A transition at $K$ (spin up) and $K'$ (spin down) in a field $B>0$, with their Landau levels (black) and braces around the levels of a sheet that $\Pi_c$ or $\Pi_v$ projects onto. The field moves the valence edges of the two valleys in opposite directions from their energy at $B=0$ (dashed). The shift that both edges of a pair share is left out. The velocity $v^x$ links neighboring levels of a sheet, the Fermi level $E_F$ lies in the gap, and the A transition $E_A(K')$ exceeds $E_A(K)$ by the valley splitting $\lvert g_A\rvert\mu_BB$.}
+    \label{fig:sheets}
+\end{figure}
+
+The position operator appears in Eq.~\eqref{eq:exact} only between a conduction and a valence level, where $\bra{c}\hat{x}\ket{v}=\hbar\bra{c}\hat{v}^x\ket{v}/(i\varepsilon_{cv})$ with the velocity matrix that Dai and Rappe use to extend the shift- and injection-current formulas to a magnetic Hamiltonian~\cite{dai2023magnetic}. These matrix elements stay finite, as the energy denominator never falls below the gap. Each term is also weighted by the occupation difference $f_v-f_c$, which is one for every pair as long as the chemical potential lies in the gap. Both conditions survive the field. Even at $60$~T the levels next to the gap move by only tens of meV, against gaps of $1.29$ to $1.58$~eV.
+
+We evaluate Eq.~\eqref{eq:exact} in two geometries (Appendix~\ref{app:exact}). Near the band edge we use ribbons, strips of the lattice that are periodic along $\hat{x}$ and finite along $\hat{y}$ [Fig.~\ref{fig:ribbon}(a)], which accommodate any field without a magnetic cell. Over the whole zone we turn to the magnetic cells introduced above. Their size grows as $1/B$. For this reason we can diagonalize them only at strong fields. In a weak field $\eta^{x;xx}$ grows linearly with $B$, and the field coefficient $\chi=\eta^{x;xx}/B$ does not depend on the field. In this regime the exact levels near each edge follow the zero-field band, shifted by its on-site Zeeman energy and by $-m^z_nB$, where $m^z_n = -\tfrac{i}{2}\epsilon_{ij}\,\mathrm{tr}[\hat P_n\partial_i\hat P_n(H-\varepsilon_n)\partial_j\hat P_n]$ is the itinerant orbital moment produced by the Peierls phases. Once the field is strong enough to resolve the Landau levels of each sheet, $\chi$ depends on $B$ (Sec.~\ref{sec:field}).
+
+Equation~\eqref{eq:exact} treats the coherences between neighboring levels of a sheet as static, although they rotate at the cyclotron frequencies $\omega_e=eB/m^\ast_e$ and $\omega_h=eB/m^\ast_h$ of the electrons and holes, with $m^\ast_e$ and $m^\ast_h$ their band masses. It gives only the rate at which the current is generated. An experiment, however, measures the steady current, which also depends on how the carriers relax and on the Lorentz force. In a semiclassical picture without Landau quantization, each absorbed photon creates an electron moving with the conduction-band velocity and a hole moving with the valence-band velocity. The velocity difference $\Delta^x_{cv}$ in the kernel of Eq.~\eqref{eq:eta0} splits the rate into an electron part $\eta_e$ and a hole part $\eta_h$, with $\eta_e+\eta_h=\eta^{x;xx}\equiv\eta$. Near the band edge the two velocities are $\hbar\mathbf{k}/m^\ast_e$ and $-\hbar\mathbf{k}/m^\ast_h$, and the electron part is $\eta_e/\eta=m^\ast_h/(m^\ast_e+m^\ast_h)$. If each part relaxes at the rate $1/\tau_r$, the current $\mathbf{j}_\alpha$ of the electrons ($\alpha=e$, charge $q_e=-e$) or the holes ($\alpha=h$, $q_h=+e$) obeys the Drude equation of motion~\cite{ashcroft1976solid, tong2016lectures, hornung2021quantum}
+\begin{align}
+    \frac{d\mathbf{j}_\alpha}{dt} = \eta_\alpha E^2\,\hat{x} - \frac{\mathbf{j}_\alpha}{\tau_r} + \frac{q_\alpha}{m^\ast_\alpha}\,\mathbf{j}_\alpha\times\mathbf{B},
+    \label{eq:drude_eom}
+\end{align}
+with $E^2\equiv E^x(\omega)E^x(-\omega)$. The first term is the injection, the second the momentum relaxation, and the third the Lorentz force, which turns electrons and holes in opposite senses. For $\mathbf{B}=B\hat{z}$ the steady state of Eq.~\eqref{eq:drude_eom}, summed over the two carriers, gives
+\begin{align}
+    j^x &= \tau_r E^2\left[\frac{\eta_e}{1+\omega_e^2\tau_r^2}+\frac{\eta_h}{1+\omega_h^2\tau_r^2}\right],
+    \label{eq:drude}\\
+    j^y &= \tau_r^2 E^2\left[\frac{\omega_e\eta_e}{1+\omega_e^2\tau_r^2}-\frac{\omega_h\eta_h}{1+\omega_h^2\tau_r^2}\right].
+    \label{eq:drude_y}
+\end{align}
+Their Drude factors are those of the diagonal and Hall entries of the conductivity tensor of each carrier~\cite{tong2016lectures}, with the injection $\eta_\alpha E^2$ in place of the force of a static field. The transverse current of Eq.~\eqref{eq:drude_y} is even in $B$, with the cyclotron frequencies and $\eta_e$, $\eta_h$ all odd in $B$. At weak field it has the same form as the band-resolved Hall photocurrent of Refs.~\cite{hornung2021quantum, lyandageller2015polarization}. Its two terms cancel when electrons and holes have equal masses and relaxation times~\cite{lyandageller2015polarization}. For $\omega_e\tau_r,\omega_h\tau_r\ll1$, Eq.~\eqref{eq:drude} reduces to $j^x=\tau_r\eta E^2$. In the opposite limit each Drude factor of Eq.~\eqref{eq:drude} falls as $1/B^2$, and with $\eta=\chi B$, $j^x$ decays as $1/B$ wherever $\chi$ is nearly constant. For light polarized along $\hat x$ the injection rate along $\hat y$ vanishes by symmetry (Table~\ref{tab:symmetry}). Equation~\eqref{eq:drude} is then the whole longitudinal current in this picture. Section~\ref{sec:field} evaluates both currents for a room-temperature $\tau_r$.
+
+\subsection{Two-band model at the band edge}
+\label{sec:kp}
+
+Only states close to $K$ and $K'$ absorb near threshold, and there a two-band model about $K$ should capture the response in closed form. Such a closed form shows which band parameters fix the sign and size of the current. In the basis $\ket{\psi^{\tau}_{c}} = \ket{d_{z^2}}$ and $\ket{\psi^{\tau}_{\text{v}}} = \tfrac{1}{\sqrt{2}} (\ket{d_{x^2 -y^2}} + i \tau \ket{d_{xy}})$, the Hamiltonian to second order in $k$ is~\cite{xiao2012coupled, liu2013threeband, kormanyos2015kp}
+\begin{align}
+    H^{(2)} &= \begin{pmatrix} \Delta/2 & at(\tau k_x - i k_y) \\ at(\tau k_x + i k_y) & -\Delta/2 \end{pmatrix} \nonumber\\
+    &\quad + \frac{a^2}{2}\begin{pmatrix} \gamma_1 k^2 & \gamma_3(\tau k_x + i k_y)^2 \\ \gamma_3(\tau k_x - i k_y)^2 & \gamma_2 k^2 \end{pmatrix}.
+    \label{eq:kp}
+\end{align}
+The first term is a massive Dirac cone with gap $\Delta$ and velocity $v = at$ set by an effective hopping $t$. The $\gamma_1$ and $\gamma_2$ terms curve the conduction and valence bands. The $\gamma_3$ term couples the two bands with a strength set by the off-diagonal trigonal warping $\kappa = a^2\gamma_3/2$, the term that, as shown below, makes the injection current at the edge nonzero. To see which of these terms can change the response, we write $H=\varepsilon_0\mathbb{I}+\mathbf{d}\cdot\bm{\sigma}$ with $\hat{\mathbf{n}}=\mathbf{d}/d$. The projectors $\hat{P}_\pm = \tfrac{1}{2}(\mathbb{I} \pm \hat{\mathbf{n}} \cdot \bm{\sigma})$ depend only on the direction $\hat{\mathbf{n}}(\mathbf{k})$ and determine the metric $g_{bc} = \tfrac{1}{4} \partial_b \hat{\mathbf{n}} \cdot \partial_{c} \hat{\mathbf{n}}$, while the velocity difference $\Delta^{a}_{cv} = 2\partial_{a} d$ depends only on the length $d$. Spin--orbit coupling $\lambda\hat{L}_z\hat{S}_z$ adds a spin- and valley-dependent diagonal piece to $H^{(2)}$~\cite{liu2013threeband},
+\begin{align}
+    H^{(2)}_{\text{SO}}(\mathbf{k}; \tau, s) &=  H^{(2)}(\mathbf{k}; \tau) + \begin{pmatrix} 0 & 0 \\ 0 & \tau s \lambda\end{pmatrix} \nonumber \\ &= H^{(2)} + \underbrace{\frac{\tau s \lambda}{2} \mathbb{I}}_{\text{shifts} \; \varepsilon_0} - \underbrace{\frac{\tau s \lambda}{2} \sigma_z}_{\text{shifts} \;d_z}.
+    \label{eq:kp_soc}
+\end{align}
+The orbital Zeeman term of Eqs.~\eqref{eq:hb} and~\eqref{eq:lz}, projected onto the same basis, has the same structure,
+\begin{align}
+    \mu_B B \hat{L}_z \big|_{2 \times 2} &= \mu_B B \tau \; \mathrm{diag}(0, 2) \nonumber \\ &= \underbrace{\mu_B B \tau \;\mathbb{I}}_{\text{inert} \; \varepsilon_0} \underbrace{-\mu_B B \tau\; \sigma_z}_{\text{shifts} \; d_z},
+    \label{eq:kp_orb}
+\end{align}
+while the spin Zeeman term is the same in both bands of a spin-polarized pair and adds only to $\varepsilon_0$. A term proportional to $\mathbb{I}$ leaves $\mathbf{d}$, and hence $\hat{\mathbf n}$, the projectors, the metric, and the transition energy $2d$, untouched. Spin--orbit coupling and the on-site field reach the response only through their components along the Pauli matrix $\sigma_z$, which add up to a spin- and valley-dependent Dirac mass,
+\begin{align}
+    d_z = m_{\tau s} = m_D - \tau\!\left( b + \frac{s\lambda}{2} \right), \quad b \equiv \mu_B B,
+    \label{eq:mass}
+\end{align}
+where $m_D=\Delta/2$ is half the bare gap. Spin--orbit coupling appears next to $b$ as $s\lambda/2$, a spin-dependent Zeeman energy that is present without a field. The A transitions at $K$ and $K'$ have $(\tau, s) = (+, +)$ and $(-, -)$, respectively, and share the mass $m\equiv m_D - \lambda/2$ at $B=0$. The on-site field lowers this mass at $K$ and raises it at $K'$. If we neglect the Landau levels and keep only these mass shifts, the net current follows from time reversal, which maps valley $K$ at mass $m$ onto valley $K'$ at the same mass with the opposite current. It is $\eta(B)=F(m-b)-F(m+b)$, with $F(m)$ the current of valley $K$ at mass $m$. This difference is odd in $B$. As a consequence, $\eta/B$ changes with the field only at order $B^2$. At weak field the response is then described by the single coefficient $\chi=\eta/B$.
+
+Light of energy $\hbar\omega$ is absorbed on the ring of states with $\varepsilon_{cv}(\mathbf{k})=\hbar\omega$. For an isotropic cone this ring is a circle about $K$, on which $\Delta^{x}_{cv}$ is odd in $k_x$ while $g_{xx}$ is even. Their product averages to zero on the ring: an isotropic cone gives no injection current. Warping lifts this cancellation by adding a term $\propto\kappa k\cos\phi$ to $g_{xx}$ that pairs with the $\cos\phi$ Dirac part of $\Delta^{x}_{cv}$. For a single valley the ring average of the kernel $\Delta^{x}_{cv}g_{xx}$ becomes (Appendix~\ref{app:kp})
+\begin{align}
+    \braket{\Delta^{x}_{cv}g_{xx}} = \tau\,\frac{\kappa\, v^3}{m^3_{\tau s}}\, k^2 + \mathcal{O}(k^4),
+    \label{eq:kernel}
+\end{align}
+Because this kernel is odd in $\tau$, the two valleys cancel whenever their masses are equal, as at $B=0$. Once the field splits the two masses, the sum over the A transitions of the two valleys leaves a net kernel $6 \kappa v^3 b\,k^2/m^4$ proportional to the product $\kappa b$ (Appendix~\ref{app:geom}). Near the edge, the dominant term instead arises from the opposite gap shifts of Eq.~\eqref{eq:mass}, which give the absorbing ring a different radius in each valley (Appendix~\ref{app:threshold}). With the quadratic mass term $w\,k^2$ in $d_z$~\cite{kormanyos2015kp}, $w=(\gamma_1-\gamma_2)a^2/4$, the transition energy near the edge is $\varepsilon_{cv}(k)=2m+(v^2+2wm)k^2/m$. Summed over the two valleys, this change of radius leads to the two-band value $\chi=-2\mu_B(e^3/\hbar^2)\,\kappa v/[m(v^2+2wm)]$, where $2\mu_B$ is the on-site Zeeman shift of the valence edge.
+
+This value, however, misses the itinerant part of the Zeeman shift of the gap. In any two-band model the itinerant moment is the same in both bands, $m^z_c = m^z_v$, and merely shifts $\varepsilon_0$, whereas in the full models the remote bands make it shift the gap as well. The repair needs no full calculation. At the edge the field coefficient of any model with $C_3$ at $K$ depends on three quantities only (Appendix~\ref{app:threshold}). They are the reduced mass of the A transition, set by the curvature of $\varepsilon_{cv}$ at $K$, the full Zeeman coefficient of the gap, $-g_A\mu_B/2$, and the slope $G=\partial_x g^{xx}_{cv}$ of the interband metric along $k_x$. In the two-band model the warping term of $g_{xx}$ sets $G=v\kappa/m^2$, leaving the Zeeman coefficient as the only missing piece. The on-site shift $2\mu_B$ is the value of $-g_A\mu_B/2$ for $g_A=-4$, and replacing it by the full $-g_A\mu_B/2$ makes the two-band result exact at the edge,
+\begin{align}
+    \chi_{\rm thr} = \frac{g_A}{2}\,\mu_B\,\frac{e^3}{\hbar^2}\,\frac{\kappa\,v}{m\,(v^2+2wm)},
+    \label{eq:chi_thr}
+\end{align}
+with $v$, $w$, and $m$ taken from the bands at $K$. For a full model, $\kappa = m^2G/v$ is the warping that reproduces its slope $G$, and it reduces to $a^2\gamma_3/2$ in the two-band model. When the band edge lies at $K$ ($v^2 + 2wm > 0$), Eq.~\eqref{eq:chi_thr} gives $\chi$ the sign of $g_A\kappa$. With $g_A<0$ in experiment~\cite{macneill2015breaking, stier2016exciton} and in all four of our models, it is the sign of the trigonal warping $\kappa$ that sets the near-threshold sign of the current. Section~\ref{sec:edge} tests this prediction on the Wannier models.
